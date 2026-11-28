@@ -29,3 +29,8 @@ dotnet build -c Release
 ```
 
 Settings and WebView2 session data are stored in `%AppData%\TransparentYouTubeChatOverlay\`.
+
+## Credits
+
+This project is a YouTube Live Chat implementation inspired by and modeled after [**Transparent-Twitch-Chat-Overlay**](https://github.com/baffler/Transparent-Twitch-Chat-Overlay) by [@baffler](https://github.com/baffler).
+
