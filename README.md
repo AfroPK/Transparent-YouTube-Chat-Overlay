@@ -31,7 +31,11 @@ I wanted a YouTube version of `Transparent-Twitch-Chat-Overlay` so I can read li
 
 <p><img src=".github/assets/section-setup.png" alt="03 Setup" width="100%"></p>
 
-**Needs:** Windows 10/11 · .NET 8 SDK · Microsoft Edge WebView2 Runtime (pre-installed on Windows 11)
+**Download:** grab the single-file exe from **[Releases](https://github.com/AfroPK/Transparent-YouTube-Chat-Overlay/releases/latest)** — no .NET install needed. SmartScreen may warn: More info → Run anyway.
+
+**Needs:** Windows 10/11 x64 · Microsoft Edge WebView2 Runtime (pre-installed on Windows 11)
+
+Building from source:
 
 ```powershell
 git clone https://github.com/AfroPK/Transparent-YouTube-Chat-Overlay.git
