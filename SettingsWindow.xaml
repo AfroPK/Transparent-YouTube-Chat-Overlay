@@ -1,0 +1,195 @@
+<Window x:Class="TransparentYouTubeChatOverlay.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings — Transparent YouTube Chat Overlay"
+        Width="520" Height="640"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#18181B"
+        Foreground="#F4F4F5">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E4E4E7"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E4E4E7"/>
+            <Setter Property="Margin" Value="0,5,0,5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#242429"/>
+            <Setter Property="Foreground" Value="#F4F4F5"/>
+            <Setter Property="BorderBrush" Value="#3A3A44"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" Background="#1F1F24" BorderBrush="#3A3A44">
+            <!-- SOURCE TAB -->
+            <TabItem Header="YouTube Source">
+                <StackPanel Margin="14">
+                    <TextBlock Text="YouTube Stream URL, Video ID, or @ChannelHandle"
+                               FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBox x:Name="TxtYouTubeSource" Margin="0,0,0,6"/>
+                    <TextBlock Text="Examples:  @LofiGirl   •   https://youtube.com/watch?v=jfKfPfyJRdk   •   jfKfPfyJRdk"
+                               Foreground="#A1A1AA" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <Button x:Name="BtnTestResolve"
+                                Content="Test Connection"
+                                Click="BtnTestResolve_Click"
+                                Background="#2E2E36"
+                                Foreground="White"
+                                BorderBrush="#4A4A56"
+                                Padding="12,6"
+                                Cursor="Hand"/>
+                        <TextBlock x:Name="TxtTestResult"
+                                   Margin="12,0,0,0"
+                                   FontSize="12"
+                                   Foreground="#A1A1AA"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="320"/>
+                    </StackPanel>
+
+                    <Separator Background="#3A3A44" Margin="0,4,0,14"/>
+
+                    <CheckBox x:Name="ChkUseCustomUrl"
+                              Content="Use Custom Widget URL instead (e.g. StreamElements, Streamlabs, Social Stream)"
+                              Checked="ChkUseCustomUrl_Changed"
+                              Unchecked="ChkUseCustomUrl_Changed"/>
+                    <TextBox x:Name="TxtCustomUrl" Margin="0,6,0,0" IsEnabled="False"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- APPEARANCE TAB -->
+            <TabItem Header="Appearance">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="14">
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="46"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Background Opacity"/>
+                            <Slider x:Name="SldBgOpacity" Grid.Column="1" Minimum="0" Maximum="0.9" TickFrequency="0.05" ValueChanged="Sliders_ValueChanged"/>
+                            <TextBlock x:Name="LblBgOpacity" Grid.Column="2" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="46"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Overall Chat Opacity"/>
+                            <Slider x:Name="SldChatOpacity" Grid.Column="1" Minimum="0.2" Maximum="1.0" TickFrequency="0.05" ValueChanged="Sliders_ValueChanged"/>
+                            <TextBlock x:Name="LblChatOpacity" Grid.Column="2" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="46"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Chat Zoom / Scale"/>
+                            <Slider x:Name="SldZoom" Grid.Column="1" Minimum="0.6" Maximum="1.8" TickFrequency="0.1" ValueChanged="Sliders_ValueChanged"/>
+                            <TextBlock x:Name="LblZoom" Grid.Column="2" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="46"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Fade Messages (sec)"/>
+                            <Slider x:Name="SldFade" Grid.Column="1" Minimum="0" Maximum="120" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="Sliders_ValueChanged"/>
+                            <TextBlock x:Name="LblFade" Grid.Column="2" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Separator Background="#3A3A44" Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="ChkTextShadow" Content="Drop-shadow / outline on text (recommended over games)"/>
+                        <CheckBox x:Name="ChkShowAvatars" Content="Show user profile avatars"/>
+                        <CheckBox x:Name="ChkShowBadges" Content="Show moderator / member / owner badges"/>
+                        <CheckBox x:Name="ChkShowTimestamps" Content="Show message timestamps"/>
+                        <CheckBox x:Name="ChkShowSuperChatTicker" Content="Show Super Chat top ticker"/>
+                        <CheckBox x:Name="ChkShowPinnedMessage" Content="Show pinned chat message banner"/>
+                        <CheckBox x:Name="ChkShowInputUnlocked" Content="Show chat input box while unlocked (borders visible)"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- BEHAVIOR & HOTKEYS TAB -->
+            <TabItem Header="Behavior">
+                <StackPanel Margin="14">
+                    <CheckBox x:Name="ChkAlwaysOnTop" Content="Always on top of other windows / borderless games"/>
+                    <CheckBox x:Name="ChkStartLocked" Content="Start locked (borders hidden &amp; click-through enabled)"/>
+                    <CheckBox x:Name="ChkHideFromTaskbar" Content="Hide from taskbar &amp; Alt+Tab (system tray icon only)"/>
+                    <CheckBox x:Name="ChkEnableHotkeys" Content="Enable global hotkeys"/>
+
+                    <Border Background="#242429" BorderBrush="#3A3A44" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,14,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Global Hotkeys" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBlock Text="• Ctrl + Alt + L  —  Toggle Lock / Click-Through (Hide/Show Borders)" Foreground="#D4D4D8" Margin="0,2"/>
+                            <TextBlock Text="• Ctrl + Alt + H  —  Show / Hide Overlay" Foreground="#D4D4D8" Margin="0,2"/>
+                            <TextBlock Text="• Double-click Tray Icon  —  Toggle Lock / Borders" Foreground="#A1A1AA" Margin="0,6,0,0" FontSize="11.5"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+
+            <!-- CUSTOM CSS TAB -->
+            <TabItem Header="Custom CSS">
+                <Grid Margin="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="Additional CSS injected into YouTube Live Chat:"
+                               Margin="0,0,0,8"/>
+                    <TextBox x:Name="TxtCustomCss"
+                             Grid.Row="1"
+                             AcceptsReturn="True"
+                             AcceptsTab="True"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             FontSize="12"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Footer Buttons -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancel"
+                    Click="BtnCancel_Click"
+                    Width="90" Height="32"
+                    Background="#2E2E36"
+                    Foreground="#E4E4E7"
+                    BorderBrush="#3A3A44"
+                    Margin="0,0,8,0"
+                    Cursor="Hand"/>
+            <Button Content="Save"
+                    Click="BtnSave_Click"
+                    Width="100" Height="32"
+                    Background="#FF0033"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>
